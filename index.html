@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metronome</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Metronome Visual -->
+    <div class="metronome-visual">
+      <div class="metronome-body">
+        <div class="metronome-face">
+          <span class="tempo-name" id="tempoName">Allegro</span>
+        </div>
+        <div class="pendulum-container">
+          <div class="pendulum" id="pendulum">
+            <div class="pendulum-rod"></div>
+            <div class="pendulum-weight" id="pendulumWeight"></div>
+            <div class="pendulum-tip"></div>
+          </div>
+        </div>
+        <div class="pivot-dot"></div>
+      </div>
+      <div class="metronome-base"></div>
+    </div>
+
+    <!-- Beat Indicators -->
+    <div class="beat-indicators" id="beatIndicators"></div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <div class="bpm-control">
+        <button class="btn-adj btn-adj-big" id="bpmDown10" aria-label="Decrease BPM by 10">&minus;10</button>
+        <button class="btn-adj" id="bpmDown" aria-label="Decrease BPM">&minus;1</button>
+        <div class="bpm-display">
+          <input type="number" id="bpmInput" value="120" min="30" max="300">
+          <span class="bpm-unit">BPM</span>
+        </div>
+        <button class="btn-adj" id="bpmUp" aria-label="Increase BPM">+1</button>
+        <button class="btn-adj btn-adj-big" id="bpmUp10" aria-label="Increase BPM by 10">+10</button>
+      </div>
+
+      <input type="range" id="bpmSlider" min="30" max="300" value="120" class="bpm-slider">
+
+      <div class="settings-row">
+        <div class="setting">
+          <label for="timeSig">Time Signature</label>
+          <select id="timeSig">
+            <option value="2">2/4</option>
+            <option value="3">3/4</option>
+            <option value="4" selected>4/4</option>
+            <option value="5">5/4</option>
+            <option value="6">6/8</option>
+            <option value="7">7/8</option>
+          </select>
+        </div>
+        <div class="setting">
+          <label for="subdivision">Subdivision</label>
+          <select id="subdivision">
+            <option value="1">None</option>
+            <option value="2">8th notes</option>
+            <option value="3">Triplets</option>
+            <option value="4">16th notes</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Speed Trainer -->
+      <div class="trainer-section">
+        <label class="trainer-toggle">
+          <input type="checkbox" id="trainerToggle">
+          <span class="trainer-label">Speed Trainer</span>
+        </label>
+        <div class="trainer-settings" id="trainerSettings">
+          <div class="trainer-row">
+            <div class="trainer-field">
+              <label for="trainerStart">Start</label>
+              <input type="number" id="trainerStart" value="80" min="30" max="300">
+            </div>
+            <div class="trainer-field">
+              <label for="trainerMax">Max</label>
+              <input type="number" id="trainerMax" value="160" min="30" max="300">
+            </div>
+            <div class="trainer-field">
+              <label for="trainerStep">Step</label>
+              <input type="number" id="trainerStep" value="5" min="1" max="50">
+            </div>
+            <div class="trainer-field">
+              <label for="trainerBars">Bars</label>
+              <input type="number" id="trainerBars" value="2" min="1" max="32">
+            </div>
+          </div>
+          <div class="trainer-status" id="trainerStatus"></div>
+        </div>
+      </div>
+
+      <div class="action-buttons">
+        <button class="btn tap-btn" id="tapBtn">TAP</button>
+        <button class="btn start-btn" id="startBtn">START</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

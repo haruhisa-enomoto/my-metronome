@@ -1,0 +1,582 @@
+:root {
+  --bg: #0f0e17;
+  --surface: #1a1928;
+  --wood-light: #a0714f;
+  --wood-mid: #7c4a2d;
+  --wood-dark: #5c2e14;
+  --brass: #c9a96e;
+  --brass-dim: #8a7444;
+  --metal-light: #d4d4d4;
+  --metal-mid: #a0a0a0;
+  --metal-dark: #666;
+  --accent: #e6a817;
+  --accent-glow: rgba(230, 168, 23, 0.4);
+  --text: #eee;
+  --text-dim: #888;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+  user-select: none;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 20px;
+  max-width: 420px;
+  width: 100%;
+}
+
+/* ========================================
+   Metronome Visual
+   ======================================== */
+
+.metronome-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.metronome-body {
+  width: 220px;
+  height: 300px;
+  position: relative;
+  overflow: visible;
+}
+
+/* Pyramid wood shape */
+.metronome-body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(32% 0%, 68% 0%, 100% 100%, 0% 100%);
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 10px,
+      rgba(0, 0, 0, 0.04) 10px,
+      rgba(0, 0, 0, 0.04) 11px
+    ),
+    linear-gradient(
+      170deg,
+      var(--wood-light) 0%,
+      var(--wood-mid) 25%,
+      var(--wood-dark) 50%,
+      var(--wood-mid) 75%,
+      var(--wood-light) 100%
+    );
+  z-index: 1;
+}
+
+/* Face plate */
+.metronome-face {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 48px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 6px;
+  border: 1px solid var(--brass-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.tempo-name {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--brass);
+  letter-spacing: 1px;
+}
+
+/* Pendulum */
+.pendulum-container {
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 320px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.pendulum {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+.pendulum-rod {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to right,
+    var(--metal-dark),
+    var(--metal-light) 40%,
+    var(--metal-light) 60%,
+    var(--metal-dark)
+  );
+  border-radius: 1px;
+}
+
+.pendulum-weight {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 14px;
+  background: linear-gradient(
+    to bottom,
+    var(--metal-light),
+    var(--metal-mid),
+    var(--metal-dark)
+  );
+  border-radius: 2px;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  top: 30%;
+  transition: top 0.3s ease;
+}
+
+.pendulum-tip {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  background: radial-gradient(circle at 35% 35%, var(--brass), var(--brass-dim));
+  border-radius: 50%;
+}
+
+/* Pivot dot */
+.pivot-dot {
+  position: absolute;
+  bottom: calc(8% - 7px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  background: radial-gradient(circle at 35% 35%, var(--brass), var(--brass-dim));
+  border-radius: 50%;
+  z-index: 6;
+}
+
+/* Base */
+.metronome-base {
+  width: 240px;
+  height: 22px;
+  background: linear-gradient(
+    to bottom,
+    var(--wood-mid),
+    var(--wood-dark)
+  );
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  margin-top: -1px;
+}
+
+/* ========================================
+   Beat Indicators
+   ======================================== */
+
+.beat-indicators {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  min-height: 18px;
+}
+
+.beat-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--text-dim);
+  transition: background 0.06s, border-color 0.06s, box-shadow 0.06s;
+}
+
+.beat-dot.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.beat-dot.accent-dot {
+  border-color: var(--brass);
+}
+
+.beat-dot.accent-dot.active {
+  background: var(--brass);
+  border-color: var(--brass);
+  box-shadow: 0 0 10px rgba(201, 169, 110, 0.5);
+}
+
+/* ========================================
+   Controls
+   ======================================== */
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+/* BPM row */
+.bpm-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-adj {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--brass-dim);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s, background 0.15s;
+  line-height: 1;
+}
+
+.btn-adj-big {
+  width: 48px;
+  height: 48px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.btn-adj:hover {
+  border-color: var(--brass);
+  background: rgba(201, 169, 110, 0.1);
+}
+
+.btn-adj:active {
+  transform: scale(0.95);
+}
+
+.bpm-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+#bpmInput {
+  width: 90px;
+  font-size: 36px;
+  font-weight: bold;
+  text-align: center;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text);
+  font-family: inherit;
+  -moz-appearance: textfield;
+  transition: border-color 0.15s;
+}
+
+#bpmInput::-webkit-inner-spin-button,
+#bpmInput::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+#bpmInput:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+
+.bpm-unit {
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* BPM Slider */
+.bpm-slider {
+  width: 100%;
+  max-width: 300px;
+  height: 6px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--surface);
+  border-radius: 3px;
+  outline: none;
+  border: 1px solid #333;
+}
+
+.bpm-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, var(--brass), var(--brass-dim));
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.bpm-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, var(--brass), var(--brass-dim));
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Settings */
+.settings-row {
+  display: flex;
+  gap: 28px;
+  justify-content: center;
+}
+
+.setting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.setting label {
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.setting select {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid #444;
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.setting select:focus {
+  border-color: var(--brass);
+}
+
+/* Speed Trainer */
+.trainer-section {
+  width: 100%;
+  max-width: 300px;
+  border-top: 1px solid #333;
+  padding-top: 14px;
+}
+
+.trainer-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.trainer-toggle input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.trainer-label {
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  transition: color 0.15s;
+}
+
+.trainer-toggle input:checked ~ .trainer-label {
+  color: var(--accent);
+}
+
+.trainer-settings {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.trainer-settings.visible {
+  display: flex;
+}
+
+.trainer-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.trainer-field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  flex: 1;
+}
+
+.trainer-field label {
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.trainer-field input {
+  width: 100%;
+  padding: 5px 4px;
+  text-align: center;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid #444;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  -moz-appearance: textfield;
+  transition: border-color 0.15s;
+}
+
+.trainer-field input::-webkit-inner-spin-button,
+.trainer-field input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.trainer-field input:focus {
+  border-color: var(--brass);
+}
+
+.trainer-status {
+  text-align: center;
+  font-size: 12px;
+  color: var(--brass);
+  letter-spacing: 1px;
+  min-height: 18px;
+}
+
+/* Action buttons */
+.action-buttons {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  max-width: 300px;
+}
+
+.btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  font-family: inherit;
+  cursor: pointer;
+  letter-spacing: 2px;
+  transition: filter 0.1s, transform 0.1s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.tap-btn {
+  flex: 0 0 auto;
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid #444;
+}
+
+.tap-btn:hover {
+  border-color: var(--brass);
+}
+
+.start-btn {
+  flex: 1;
+  background: var(--accent);
+  color: #111;
+}
+
+.start-btn:hover {
+  filter: brightness(1.1);
+}
+
+.start-btn.playing {
+  background: #d94444;
+  color: #fff;
+}
+
+/* ========================================
+   Responsive
+   ======================================== */
+
+@media (max-height: 680px) {
+  .metronome-body {
+    height: 240px;
+  }
+  .pendulum-container {
+    height: 260px;
+  }
+  .app {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .metronome-body {
+    width: 180px;
+    height: 250px;
+  }
+  .pendulum-container {
+    height: 270px;
+  }
+  .metronome-base {
+    width: 200px;
+  }
+  .settings-row {
+    gap: 16px;
+  }
+}
